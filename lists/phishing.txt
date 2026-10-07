@@ -1,0 +1,35 @@
+# OmniSink Phishing & Threat Blocklist
+# Domains here are blocked with verdict: BLOCKED_PHISHING
+# These are test/demo signatures and known malicious domain patterns.
+# In production, replace with feeds from abuse.ch, PhishTank, OpenPhish, etc.
+
+paypal-verify-account.com
+apple-security-check.xyz
+secure-login-wellsfargo.com
+account-update-bank.top
+steam-community-freegifts.ru
+free-vbucks-login.com
+malware-test-domain.com
+phishing-demo.net
+microsoft-support-alert.com
+amazon-prize-winner.net
+irs-tax-refund-claim.com
+netflix-billing-update.xyz
+chase-bank-secure-login.net
+bankofamerica-verify.cc
+coinbase-support-desk.com
+binance-airdrop-claim.xyz
+metamask-wallet-connect.net
+opensea-nft-claim.xyz
+fedex-parcel-tracking.click
+dhl-parcel-update.xyz
+usps-delivery-failed.com
+your-computer-is-infected.com
+windows-defender-alert.net
+tech-support-scam.com
+fake-antivirus-download.net
+google-security-alert.xyz
+instagram-verify-account.net
+twitter-prize-draw.com
+whatsapp-gold-download.com
+ransomware-test.example.com

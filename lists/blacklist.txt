@@ -1,0 +1,14 @@
+# OmniSink Custom Blacklist
+# User-managed block list. Domains here are blocked with verdict: BLOCKED_CUSTOM.
+# Format: one domain per line. Subdomains are also automatically blocked.
+
+blocked-test-domain.com
+example-bad-site.org
+malicious-payload-host.net
+cryptominer-pool.xyz
+click-fraud-network.biz
+ad-injector-proxy.com
+spyware-distributor.org
+ransomware-command.net
+botnet-controller.xyz
+tracking-pixel-farm.io

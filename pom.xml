@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- ── Project Coordinates ─────────────────────────────────────────────── -->
+  <groupId>com.omnisink</groupId>
+  <artifactId>omnisink</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>OmniSink</name>
+  <description>
+    Policy-Driven DNS Sinkhole and Multi-Category Network Security Gateway.
+    Zero external dependencies — pure Java 17 standard library only.
+  </description>
+
+  <!-- ── Java Version ────────────────────────────────────────────────────── -->
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+    <!-- Output JAR name -->
+    <jar.finalName>OmniSink</jar.finalName>
+    <!-- Main class for manifest and exec plugin -->
+    <main.class>com.omnisink.Main</main.class>
+  </properties>
+
+  <!-- ── Zero runtime dependencies — all functionality from JDK 17 ────────
+       com.sun.net.httpserver is part of the JDK and requires no external dep. -->
+  <dependencies />
+
+  <!-- ── Build plugins ───────────────────────────────────────────────────── -->
+  <build>
+    <finalName>${jar.finalName}</finalName>
+
+    <!-- Include the web resources on the classpath so StatsWebServer can load
+         index.html via ClassLoader.getResourceAsStream("web/index.html"). -->
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>false</filtering>
+      </resource>
+    </resources>
+
+    <plugins>
+
+      <!-- 1. Compiler plugin — enforce Java 17 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.12.1</version>
+        <configuration>
+          <release>17</release>
+          <encoding>UTF-8</encoding>
+        </configuration>
+      </plugin>
+
+      <!-- 2. Shade plugin — assemble a fat ("uber") JAR with embedded resources.
+              The shade plugin is used instead of the assembly plugin to produce a
+              single self-contained artifact named OmniSink.jar. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.5.2</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <transformers>
+                <!-- Set the Main-Class manifest attribute -->
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>${main.class}</mainClass>
+                  <manifestEntries>
+                    <Implementation-Title>OmniSink</Implementation-Title>
+                    <Implementation-Version>${project.version}</Implementation-Version>
+                    <Built-By>OmniSink Build</Built-By>
+                  </manifestEntries>
+                </transformer>
+              </transformers>
+              <!-- Exclude META-INF signatures from JDK modules (not needed) -->
+              <filters>
+                <filter>
+                  <artifact>*:*</artifact>
+                  <excludes>
+                    <exclude>META-INF/*.SF</exclude>
+                    <exclude>META-INF/*.DSA</exclude>
+                    <exclude>META-INF/*.RSA</exclude>
+                  </excludes>
+                </filter>
+              </filters>
+              <shadedArtifactAttached>false</shadedArtifactAttached>
+              <outputFile>${project.build.directory}/${jar.finalName}.jar</outputFile>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- 3. Exec plugin — allows running via "mvn exec:java" during development -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.1</version>
+        <configuration>
+          <mainClass>${main.class}</mainClass>
+          <cleanupDaemonThreads>false</cleanupDaemonThreads>
+        </configuration>
+      </plugin>
+
+      <!-- 4. Surefire — run unit tests if added in future -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+      </plugin>
+
+    </plugins>
+  </build>
+
+</project>

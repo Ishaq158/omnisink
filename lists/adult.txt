@@ -1,0 +1,39 @@
+# OmniSink Adult Content Blocklist
+# Domains here are blocked with verdict: BLOCKED_ADULT
+# Subdomains are also automatically blocked.
+
+pornhub.com
+xvideos.com
+xnxx.com
+onlyfans.com
+chaturbate.com
+redtube.com
+youporn.com
+tube8.com
+spankbang.com
+eporner.com
+xhamster.com
+beeg.com
+tnaflix.com
+drtuber.com
+xfantasy.com
+porntrex.com
+faphouse.com
+hdporn.net
+ashemaletube.com
+tranny.one
+fuq.com
+4tube.com
+streamate.com
+livejasmin.com
+cam4.com
+bongacams.com
+stripchat.com
+jasmin.com
+myfreecams.com
+adultfriendfinder.com
+brazzers.com
+bang.com
+mofos.com
+reality kings com
+naughtyamerica.com

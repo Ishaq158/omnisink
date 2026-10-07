@@ -1,0 +1,45 @@
+# OmniSink Study Mode — Social Media & Gaming Blocklist
+# Domains here are blocked with verdict: BLOCKED_STUDY
+# Only active when Study Mode is enabled AND current time is within the study window.
+# Subdomains are automatically blocked.
+
+facebook.com
+instagram.com
+tiktok.com
+snapchat.com
+twitter.com
+x.com
+discord.com
+discordapp.com
+steamcommunity.com
+steampowered.com
+roblox.com
+epicgames.com
+twitch.tv
+reddit.com
+youtube.com
+pinterest.com
+tumblr.com
+vk.com
+telegram.org
+whatsapp.com
+messenger.com
+threads.net
+mastodon.social
+bereal.com
+clubhouse.com
+minecraft.net
+fortnite.com
+ea.com
+activision.com
+blizzard.com
+leagueoflegends.com
+riotgames.com
+chess.com
+lichess.org
+netflix.com
+disneyplus.com
+hulu.com
+primevideo.com
+spotify.com
+soundcloud.com

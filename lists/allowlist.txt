@@ -1,0 +1,19 @@
+# OmniSink Allowlist
+# Domains on this list are ALWAYS resolved — they override every other category.
+# Format: one domain per line. Subdomains are also automatically allowed.
+
+google.com
+wikipedia.org
+github.com
+microsoft.com
+apple.com
+cloudflare.com
+stackoverflow.com
+mozilla.org
+debian.org
+ubuntu.com
+python.org
+openjdk.org
+archive.org
+khanacademy.org
+mit.edu
