@@ -1,44 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OmniSink Gateway Console</title>
-  <meta name="description" content="OmniSink — Policy-Driven DNS Sinkhole and Multi-Category Network Security Gateway. Real-time telemetry dashboard." />
+  <meta name="description"
+    content="OmniSink — Policy-Driven DNS Sinkhole and Multi-Category Network Security Gateway. Real-time telemetry dashboard." />
   <style>
     /* =====================================================================
        DESIGN SYSTEM — TOKENS & BASE RESET
        ===================================================================== */
     :root {
-      --bg-base:      #0F172A;
-      --bg-card:      #1E293B;
-      --bg-card2:     #263045;
-      --border:       #334155;
+      --bg-base: #0F172A;
+      --bg-card: #1E293B;
+      --bg-card2: #263045;
+      --border: #334155;
       --border-light: #3E4F6A;
       --text-primary: #F8FAFC;
-      --text-muted:   #94A3B8;
-      --text-dim:     #64748B;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
 
       /* accent palette */
-      --emerald:  #10B981;
-      --amber:    #F59E0B;
-      --crimson:  #EF4444;
-      --pink:     #EC4899;
-      --violet:   #8B5CF6;
-      --indigo:   #6366F1;
-      --cyan:     #06B6D4;
-      --sky:      #38BDF8;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --crimson: #EF4444;
+      --pink: #EC4899;
+      --violet: #8B5CF6;
+      --indigo: #6366F1;
+      --cyan: #06B6D4;
+      --sky: #38BDF8;
 
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
 
-      --shadow: 0 4px 24px rgba(0,0,0,0.4);
-      --glow-emerald: 0 0 18px rgba(16,185,129,0.35);
-      --glow-crimson: 0 0 18px rgba(239,68,68,0.35);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+      --glow-emerald: 0 0 18px rgba(16, 185, 129, 0.35);
+      --glow-crimson: 0 0 18px rgba(239, 68, 68, 0.35);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -55,8 +63,8 @@
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(6,182,212,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(6,182,212,0.03) 1px, transparent 1px);
+        linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
       background-size: 40px 40px;
       pointer-events: none;
       z-index: 0;
@@ -69,7 +77,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15,23,42,0.92);
+      background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       padding: 0 24px;
@@ -128,8 +136,8 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(16,185,129,0.1);
-      border: 1px solid rgba(16,185,129,0.3);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       border-radius: 999px;
       padding: 5px 14px;
       font-size: 12px;
@@ -148,8 +156,19 @@
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
-      50%       { opacity: 0.8; transform: scale(1.15); box-shadow: 0 0 0 6px rgba(16,185,129,0); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+      }
+
+      50% {
+        opacity: 0.8;
+        transform: scale(1.15);
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+      }
     }
 
     .nav-info {
@@ -174,7 +193,11 @@
       gap: 24px;
     }
 
-    section { display: flex; flex-direction: column; gap: 14px; }
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
 
     .section-title {
       font-size: 13px;
@@ -238,16 +261,29 @@
     .metric-card::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 3px;
       background: var(--accent);
       border-radius: var(--radius-md) var(--radius-md) 0 0;
     }
 
-    .metric-card[data-accent="cyan"]    { --accent: var(--cyan);    }
-    .metric-card[data-accent="emerald"] { --accent: var(--emerald); }
-    .metric-card[data-accent="crimson"] { --accent: var(--crimson); }
-    .metric-card[data-accent="violet"]  { --accent: var(--violet);  }
+    .metric-card[data-accent="cyan"] {
+      --accent: var(--cyan);
+    }
+
+    .metric-card[data-accent="emerald"] {
+      --accent: var(--emerald);
+    }
+
+    .metric-card[data-accent="crimson"] {
+      --accent: var(--crimson);
+    }
+
+    .metric-card[data-accent="violet"] {
+      --accent: var(--violet);
+    }
 
     .metric-icon {
       font-size: 24px;
@@ -302,7 +338,7 @@
 
     .category-chip:hover {
       border-color: var(--chip-color);
-      background: rgba(255,255,255,0.03);
+      background: rgba(255, 255, 255, 0.03);
     }
 
     .chip-dot {
@@ -313,7 +349,10 @@
       flex-shrink: 0;
     }
 
-    .chip-label { color: var(--text-muted); font-size: 12px; }
+    .chip-label {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
 
     .chip-count {
       font-weight: 700;
@@ -333,7 +372,9 @@
     }
 
     @media (max-width: 900px) {
-      .two-col { grid-template-columns: 1fr; }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* =====================================================================
@@ -354,9 +395,15 @@
       gap: 12px;
     }
 
-    .policy-row:last-child { border-bottom: none; }
+    .policy-row:last-child {
+      border-bottom: none;
+    }
 
-    .policy-info { flex: 1; min-width: 0; }
+    .policy-info {
+      flex: 1;
+      min-width: 0;
+    }
+
     .policy-name {
       font-size: 14px;
       font-weight: 600;
@@ -370,7 +417,10 @@
     }
 
     /* Toggle switch */
-    .toggle-wrap { position: relative; flex-shrink: 0; }
+    .toggle-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
 
     .toggle-input {
       opacity: 0;
@@ -400,18 +450,18 @@
       background: #fff;
       border-radius: 50%;
       transition: transform 0.25s, box-shadow 0.25s;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
     }
 
-    .toggle-input:checked + .toggle-label {
+    .toggle-input:checked+.toggle-label {
       background: var(--toggle-on, var(--emerald));
     }
 
-    .toggle-input:checked + .toggle-label::after {
+    .toggle-input:checked+.toggle-label::after {
       transform: translateX(20px);
     }
 
-    .toggle-input:focus-visible + .toggle-label {
+    .toggle-input:focus-visible+.toggle-label {
       outline: 2px solid var(--cyan);
       outline-offset: 2px;
     }
@@ -440,7 +490,7 @@
     }
 
     .domain-input {
-      background: rgba(255,255,255,0.04);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       color: var(--text-primary);
@@ -452,11 +502,13 @@
       font-family: 'Courier New', monospace;
     }
 
-    .domain-input::placeholder { color: var(--text-dim); }
+    .domain-input::placeholder {
+      color: var(--text-dim);
+    }
 
     .domain-input:focus {
       border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(6,182,212,0.15);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
     }
 
     .btn-row {
@@ -480,24 +532,34 @@
       gap: 6px;
     }
 
-    .btn:hover  { opacity: 0.85; transform: translateY(-1px); }
-    .btn:active { transform: translateY(0); }
+    .btn:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
 
     .btn-block {
-      background: rgba(239,68,68,0.15);
+      background: rgba(239, 68, 68, 0.15);
       border-color: var(--crimson);
       color: var(--crimson);
     }
 
-    .btn-block:hover { box-shadow: 0 0 12px rgba(239,68,68,0.25); }
+    .btn-block:hover {
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.25);
+    }
 
     .btn-allow {
-      background: rgba(16,185,129,0.15);
+      background: rgba(16, 185, 129, 0.15);
       border-color: var(--emerald);
       color: var(--emerald);
     }
 
-    .btn-allow:hover { box-shadow: 0 0 12px rgba(16,185,129,0.25); }
+    .btn-allow:hover {
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+    }
 
     .rule-feedback {
       font-size: 12px;
@@ -506,8 +568,13 @@
       transition: color 0.3s;
     }
 
-    .rule-feedback.ok     { color: var(--emerald); }
-    .rule-feedback.error  { color: var(--crimson);  }
+    .rule-feedback.ok {
+      color: var(--emerald);
+    }
+
+    .rule-feedback.error {
+      color: var(--crimson);
+    }
 
     /* =====================================================================
        TELEMETRY TABLE
@@ -525,7 +592,7 @@
     }
 
     thead tr {
-      background: rgba(255,255,255,0.03);
+      background: rgba(255, 255, 255, 0.03);
       border-bottom: 1px solid var(--border);
     }
 
@@ -541,13 +608,17 @@
     }
 
     tbody tr {
-      border-bottom: 1px solid rgba(51,65,85,0.5);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
       transition: background 0.15s;
     }
 
-    tbody tr:last-child { border-bottom: none; }
+    tbody tr:last-child {
+      border-bottom: none;
+    }
 
-    tbody tr:hover { background: rgba(255,255,255,0.025); }
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
 
     td {
       padding: 10px 14px;
@@ -594,14 +665,53 @@
       border: 1px solid transparent;
     }
 
-    .badge-allowed   { color: #10B981; background: rgba(16,185,129,0.1);  border-color: rgba(16,185,129,0.3);  }
-    .badge-ad        { color: #F59E0B; background: rgba(245,158,11,0.1);  border-color: rgba(245,158,11,0.3);  }
-    .badge-phishing  { color: #EF4444; background: rgba(239,68,68,0.1);   border-color: rgba(239,68,68,0.3);   }
-    .badge-adult     { color: #EC4899; background: rgba(236,72,153,0.1);  border-color: rgba(236,72,153,0.3);  }
-    .badge-study     { color: #8B5CF6; background: rgba(139,92,246,0.1);  border-color: rgba(139,92,246,0.3);  }
-    .badge-custom    { color: #6366F1; background: rgba(99,102,241,0.1);  border-color: rgba(99,102,241,0.3);  }
-    .badge-upstream  { color: #F87171; background: rgba(220,38,38,0.18);  border-color: rgba(220,38,38,0.4);   }
-    .badge-unknown   { color: var(--text-dim); background: rgba(100,116,139,0.1); border-color: rgba(100,116,139,0.3); }
+    .badge-allowed {
+      color: #10B981;
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-ad {
+      color: #F59E0B;
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-phishing {
+      color: #EF4444;
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .badge-adult {
+      color: #EC4899;
+      background: rgba(236, 72, 153, 0.1);
+      border-color: rgba(236, 72, 153, 0.3);
+    }
+
+    .badge-study {
+      color: #8B5CF6;
+      background: rgba(139, 92, 246, 0.1);
+      border-color: rgba(139, 92, 246, 0.3);
+    }
+
+    .badge-custom {
+      color: #6366F1;
+      background: rgba(99, 102, 241, 0.1);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .badge-upstream {
+      color: #F87171;
+      background: rgba(220, 38, 38, 0.18);
+      border-color: rgba(220, 38, 38, 0.4);
+    }
+
+    .badge-unknown {
+      color: var(--text-dim);
+      background: rgba(100, 116, 139, 0.1);
+      border-color: rgba(100, 116, 139, 0.3);
+    }
 
     /* empty state */
     .empty-row td {
@@ -682,511 +792,523 @@
     /* =====================================================================
        UTILITY
        ===================================================================== */
-    .font-mono { font-family: 'Courier New', monospace; }
-    .text-cyan    { color: var(--cyan);    }
-    .text-emerald { color: var(--emerald); }
-    .text-crimson { color: var(--crimson); }
+    .font-mono {
+      font-family: 'Courier New', monospace;
+    }
+
+    .text-cyan {
+      color: var(--cyan);
+    }
+
+    .text-emerald {
+      color: var(--emerald);
+    }
+
+    .text-crimson {
+      color: var(--crimson);
+    }
   </style>
 </head>
+
 <body>
 
-<!-- ========================================================================
+  <!-- ========================================================================
      NAVIGATION BAR
      ======================================================================== -->
-<nav>
-  <div class="nav-brand">
-    <img src="logo.png" alt="OmniSink Logo" style="height: 38px; width: 38px; object-fit: contain; border-radius: 6px; vertical-align: middle; margin-right: 12px;" />
-    <div>
-      <div class="nav-title">OmniSink Gateway Console</div>
-      <div class="nav-subtitle">DNS Sinkhole &amp; Security Gateway</div>
+  <nav>
+    <div class="nav-brand">
+      <img src="logo.png" alt="OmniSink Logo"
+        style="height: 38px; width: 38px; object-fit: contain; border-radius: 6px; vertical-align: middle; margin-right: 12px;" />
+      <div>
+        <div class="nav-title">OmniSink Gateway Console</div>
+        <div class="nav-subtitle">DNS Sinkhole &amp; Security Gateway</div>
+      </div>
     </div>
-  </div>
 
-  <div class="nav-right">
-    <div class="status-pill" id="statusPill">
-      <span class="pulse-dot" id="pulseIndicator"></span>
-      <span id="statusLabel">GATEWAY ACTIVE</span>
+    <div class="nav-right">
+      <div class="status-pill" id="statusPill">
+        <span class="pulse-dot" id="pulseIndicator"></span>
+        <span id="statusLabel">GATEWAY ACTIVE</span>
+      </div>
+      <div class="nav-info">
+        <span id="uptimeDisplay">Uptime: 0s</span>
+        <span id="portDisplay" class="font-mono" style="color:var(--cyan)">DNS :53 | HTTP :8080</span>
+      </div>
     </div>
-    <div class="nav-info">
-      <span id="uptimeDisplay">Uptime: 0s</span>
-      <span id="portDisplay" class="font-mono" style="color:var(--cyan)">DNS :53 | HTTP :8080</span>
-    </div>
-  </div>
-</nav>
+  </nav>
 
-<!-- ========================================================================
+  <!-- ========================================================================
      MAIN CONTENT
      ======================================================================== -->
-<main>
+  <main>
 
-  <!-- ── METRIC GRID ─────────────────────────────────────────────────── -->
-  <section>
-    <h2 class="section-title">📊 Live Metrics</h2>
-    <div class="metrics-grid">
+    <!-- ── METRIC GRID ─────────────────────────────────────────────────── -->
+    <section>
+      <h2 class="section-title">📊 Live Metrics</h2>
+      <div class="metrics-grid">
 
-      <div class="metric-card" data-accent="cyan">
-        <span class="metric-icon">🌐</span>
-        <div class="metric-label">Total DNS Lookups</div>
-        <div class="metric-value" id="metTotalQueries">0</div>
-        <div class="metric-sub">All-time query count</div>
-      </div>
-
-      <div class="metric-card" data-accent="emerald">
-        <span class="metric-icon">✅</span>
-        <div class="metric-label">Clean / Resolved</div>
-        <div class="metric-value" id="metAllowedQueries">0</div>
-        <div class="metric-sub">Forwarded to upstream</div>
-      </div>
-
-      <div class="metric-card" data-accent="crimson">
-        <span class="metric-icon">🛡️</span>
-        <div class="metric-label">Blocked Incursions</div>
-        <div class="metric-value" id="metBlockedQueries">0</div>
-        <div class="metric-sub">Sinkholes responded</div>
-      </div>
-
-      <div class="metric-card" data-accent="violet">
-        <span class="metric-icon">⚡</span>
-        <div class="metric-label">Defense Efficiency</div>
-        <div class="metric-value" id="metBlockRatio">0%</div>
-        <div class="metric-sub">% of queries blocked</div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── CATEGORY BREAKDOWN ──────────────────────────────────────────── -->
-  <section>
-    <h2 class="section-title">🏷️ Category Breakdown</h2>
-    <div class="category-bar">
-
-      <div class="category-chip" style="--chip-color: #F59E0B">
-        <div class="chip-dot"></div>
-        <span class="chip-label">Ads &amp; Trackers</span>
-        <span class="chip-count" id="catAds">0</span>
-      </div>
-
-      <div class="category-chip" style="--chip-color: #EF4444">
-        <div class="chip-dot"></div>
-        <span class="chip-label">Phishing / Threat</span>
-        <span class="chip-count" id="catPhishing">0</span>
-      </div>
-
-      <div class="category-chip" style="--chip-color: #EC4899">
-        <div class="chip-dot"></div>
-        <span class="chip-label">Adult (18+)</span>
-        <span class="chip-count" id="catAdult">0</span>
-      </div>
-
-      <div class="category-chip" style="--chip-color: #8B5CF6">
-        <div class="chip-dot"></div>
-        <span class="chip-label">Study Mode</span>
-        <span class="chip-count" id="catStudy">0</span>
-      </div>
-
-      <div class="category-chip" style="--chip-color: #6366F1">
-        <div class="chip-dot"></div>
-        <span class="chip-label">Custom Blacklist</span>
-        <span class="chip-count" id="catCustom">0</span>
-      </div>
-
-      <div class="category-chip" style="--chip-color: #DC2626">
-        <div class="chip-dot"></div>
-        <span class="chip-label">Upstream Threat</span>
-        <span class="chip-count" id="catUpstream">0</span>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── POLICY PANEL + RULE ADDER ───────────────────────────────────── -->
-  <section>
-    <h2 class="section-title">🔒 Policy Controls</h2>
-    <div class="two-col">
-
-      <!-- Policy toggles -->
-      <div class="card">
-        <div style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">
-          Live Policy Control Panel
-        </div>
-        <div style="font-size:12px;color:var(--text-dim);margin-bottom:14px);">
-          Changes take effect immediately — no restart required.
+        <div class="metric-card" data-accent="cyan">
+          <span class="metric-icon">🌐</span>
+          <div class="metric-label">Total DNS Lookups</div>
+          <div class="metric-value" id="metTotalQueries">0</div>
+          <div class="metric-sub">All-time query count</div>
         </div>
 
-        <div class="policy-list">
+        <div class="metric-card" data-accent="emerald">
+          <span class="metric-icon">✅</span>
+          <div class="metric-label">Clean / Resolved</div>
+          <div class="metric-value" id="metAllowedQueries">0</div>
+          <div class="metric-sub">Forwarded to upstream</div>
+        </div>
 
-          <div class="policy-row">
-            <div class="policy-info">
-              <div class="policy-name">Block Advertisements &amp; Trackers</div>
-              <div class="policy-desc">Sinkhole ad networks, analytics &amp; pixel trackers</div>
-            </div>
-            <div class="toggle-wrap">
-              <input class="toggle-input" type="checkbox" id="togBlockAds" checked
-                onchange="sendToggle('blockAds', this.checked)"
-                style="--toggle-on: var(--amber);" />
-              <label class="toggle-label" for="togBlockAds" style="--toggle-on: #F59E0B;"></label>
-            </div>
+        <div class="metric-card" data-accent="crimson">
+          <span class="metric-icon">🛡️</span>
+          <div class="metric-label">Blocked Incursions</div>
+          <div class="metric-value" id="metBlockedQueries">0</div>
+          <div class="metric-sub">Sinkholes responded</div>
+        </div>
+
+        <div class="metric-card" data-accent="violet">
+          <span class="metric-icon">⚡</span>
+          <div class="metric-label">Defense Efficiency</div>
+          <div class="metric-value" id="metBlockRatio">0%</div>
+          <div class="metric-sub">% of queries blocked</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── CATEGORY BREAKDOWN ──────────────────────────────────────────── -->
+    <section>
+      <h2 class="section-title">🏷️ Category Breakdown</h2>
+      <div class="category-bar">
+
+        <div class="category-chip" style="--chip-color: #F59E0B">
+          <div class="chip-dot"></div>
+          <span class="chip-label">Ads &amp; Trackers</span>
+          <span class="chip-count" id="catAds">0</span>
+        </div>
+
+        <div class="category-chip" style="--chip-color: #EF4444">
+          <div class="chip-dot"></div>
+          <span class="chip-label">Phishing / Threat</span>
+          <span class="chip-count" id="catPhishing">0</span>
+        </div>
+
+        <div class="category-chip" style="--chip-color: #EC4899">
+          <div class="chip-dot"></div>
+          <span class="chip-label">Adult (18+)</span>
+          <span class="chip-count" id="catAdult">0</span>
+        </div>
+
+        <div class="category-chip" style="--chip-color: #8B5CF6">
+          <div class="chip-dot"></div>
+          <span class="chip-label">Study Mode</span>
+          <span class="chip-count" id="catStudy">0</span>
+        </div>
+
+        <div class="category-chip" style="--chip-color: #6366F1">
+          <div class="chip-dot"></div>
+          <span class="chip-label">Custom Blacklist</span>
+          <span class="chip-count" id="catCustom">0</span>
+        </div>
+
+        <div class="category-chip" style="--chip-color: #DC2626">
+          <div class="chip-dot"></div>
+          <span class="chip-label">Upstream Threat</span>
+          <span class="chip-count" id="catUpstream">0</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── POLICY PANEL + RULE ADDER ───────────────────────────────────── -->
+    <section>
+      <h2 class="section-title">🔒 Policy Controls</h2>
+      <div class="two-col">
+
+        <!-- Policy toggles -->
+        <div class="card">
+          <div style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">
+            Live Policy Control Panel
+          </div>
+          <div style="font-size:12px;color:var(--text-dim);margin-bottom:14px;">
+            Changes take effect immediately — no restart required.
           </div>
 
-          <div class="policy-row">
-            <div class="policy-info">
-              <div class="policy-name">Phishing &amp; Threat Shield</div>
-              <div class="policy-desc">Block known phishing, malware &amp; scam domains</div>
+          <div class="policy-list">
+
+            <div class="policy-row">
+              <div class="policy-info">
+                <div class="policy-name">Block Advertisements &amp; Trackers</div>
+                <div class="policy-desc">Sinkhole ad networks, analytics &amp; pixel trackers</div>
+              </div>
+              <div class="toggle-wrap">
+                <input class="toggle-input" type="checkbox" id="togBlockAds" checked
+                  onchange="sendToggle('blockAds', this.checked)" style="--toggle-on: var(--amber);" />
+                <label class="toggle-label" for="togBlockAds" style="--toggle-on: #F59E0B;"></label>
+              </div>
             </div>
-            <div class="toggle-wrap">
-              <input class="toggle-input" type="checkbox" id="togBlockPhishing" checked
-                onchange="sendToggle('blockPhishing', this.checked)" />
-              <label class="toggle-label" for="togBlockPhishing" style="--toggle-on: #EF4444;"></label>
+
+            <div class="policy-row">
+              <div class="policy-info">
+                <div class="policy-name">Phishing &amp; Threat Shield</div>
+                <div class="policy-desc">Block known phishing, malware &amp; scam domains</div>
+              </div>
+              <div class="toggle-wrap">
+                <input class="toggle-input" type="checkbox" id="togBlockPhishing" checked
+                  onchange="sendToggle('blockPhishing', this.checked)" />
+                <label class="toggle-label" for="togBlockPhishing" style="--toggle-on: #EF4444;"></label>
+              </div>
             </div>
+
+            <div class="policy-row">
+              <div class="policy-info">
+                <div class="policy-name">Adult (18+) Filter</div>
+                <div class="policy-desc">Block adult content and explicit media sites</div>
+              </div>
+              <div class="toggle-wrap">
+                <input class="toggle-input" type="checkbox" id="togBlockAdult" checked
+                  onchange="sendToggle('blockAdult', this.checked)" />
+                <label class="toggle-label" for="togBlockAdult" style="--toggle-on: #EC4899;"></label>
+              </div>
+            </div>
+
+            <div class="policy-row">
+              <div class="policy-info">
+                <div class="policy-name">Study Mode — Social &amp; Gaming</div>
+                <div class="policy-desc">Block social media &amp; gaming sites during study window</div>
+              </div>
+              <div class="toggle-wrap">
+                <input class="toggle-input" type="checkbox" id="togStudyMode"
+                  onchange="sendToggle('studyMode', this.checked)" />
+                <label class="toggle-label" for="togStudyMode" style="--toggle-on: #8B5CF6;"></label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Quick Rule Adder -->
+        <div class="card">
+          <div style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">
+            Quick Rule Adder
+          </div>
+          <div style="font-size:12px;color:var(--text-dim);margin-bottom:14px;">
+            Instantly add a domain to the blacklist or allowlist.
           </div>
 
-          <div class="policy-row">
-            <div class="policy-info">
-              <div class="policy-name">Adult (18+) Filter</div>
-              <div class="policy-desc">Block adult content and explicit media sites</div>
+          <div class="rule-adder">
+            <div class="input-group">
+              <label class="input-label" for="domainInput">Domain</label>
+              <input class="domain-input" type="text" id="domainInput" placeholder="e.g. tiktok.com" autocomplete="off"
+                autocorrect="off" autocapitalize="off" spellcheck="false"
+                onkeydown="if(event.key==='Enter') addToBlacklist()" />
             </div>
-            <div class="toggle-wrap">
-              <input class="toggle-input" type="checkbox" id="togBlockAdult" checked
-                onchange="sendToggle('blockAdult', this.checked)" />
-              <label class="toggle-label" for="togBlockAdult" style="--toggle-on: #EC4899;"></label>
-            </div>
-          </div>
 
-          <div class="policy-row">
-            <div class="policy-info">
-              <div class="policy-name">Study Mode — Social &amp; Gaming</div>
-              <div class="policy-desc">Block social media &amp; gaming sites during study window</div>
+            <div class="btn-row">
+              <button class="btn btn-block" id="btnBlacklist" onclick="addToBlacklist()">
+                🚫 Add to Blacklist
+              </button>
+              <button class="btn btn-allow" id="btnAllowlist" onclick="addToAllowlist()">
+                ✅ Add to Allowlist
+              </button>
             </div>
-            <div class="toggle-wrap">
-              <input class="toggle-input" type="checkbox" id="togStudyMode"
-                onchange="sendToggle('studyMode', this.checked)" />
-              <label class="toggle-label" for="togStudyMode" style="--toggle-on: #8B5CF6;"></label>
-            </div>
-          </div>
 
+            <div class="rule-feedback" id="ruleFeedback"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── LIVE TELEMETRY TABLE ────────────────────────────────────────── -->
+    <section>
+      <div class="table-header-row">
+        <h2 class="section-title" style="flex:1;margin:0;">📡 Live Activity Stream</h2>
+        <div class="live-indicator">
+          <div class="live-dot"></div>
+          LIVE — polling every 1.2s
         </div>
       </div>
 
-      <!-- Quick Rule Adder -->
-      <div class="card">
-        <div style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">
-          Quick Rule Adder
-        </div>
-        <div style="font-size:12px;color:var(--text-dim);margin-bottom:14px;">
-          Instantly add a domain to the blacklist or allowlist.
-        </div>
-
-        <div class="rule-adder">
-          <div class="input-group">
-            <label class="input-label" for="domainInput">Domain</label>
-            <input class="domain-input" type="text" id="domainInput"
-              placeholder="e.g. tiktok.com"
-              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-              onkeydown="if(event.key==='Enter') addToBlacklist()" />
-          </div>
-
-          <div class="btn-row">
-            <button class="btn btn-block" id="btnBlacklist" onclick="addToBlacklist()">
-              🚫 Add to Blacklist
-            </button>
-            <button class="btn btn-allow" id="btnAllowlist" onclick="addToAllowlist()">
-              ✅ Add to Allowlist
-            </button>
-          </div>
-
-          <div class="rule-feedback" id="ruleFeedback"></div>
-        </div>
+      <div class="table-wrapper">
+        <table id="queryTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Time</th>
+              <th>Client IP</th>
+              <th>Domain</th>
+              <th>Verdict</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody id="queryTableBody">
+            <tr class="empty-row">
+              <td colspan="6">⏳ Waiting for DNS queries…</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+    </section>
 
-    </div>
-  </section>
+  </main>
 
-  <!-- ── LIVE TELEMETRY TABLE ────────────────────────────────────────── -->
-  <section>
-    <div class="table-header-row">
-      <h2 class="section-title" style="flex:1;margin:0;">📡 Live Activity Stream</h2>
-      <div class="live-indicator">
-        <div class="live-dot"></div>
-        LIVE — polling every 1.2s
-      </div>
-    </div>
-
-    <div class="table-wrapper">
-      <table id="queryTable">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Time</th>
-            <th>Client IP</th>
-            <th>Domain</th>
-            <th>Verdict</th>
-            <th>Latency</th>
-          </tr>
-        </thead>
-        <tbody id="queryTableBody">
-          <tr class="empty-row">
-            <td colspan="6">⏳ Waiting for DNS queries…</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-</main>
-
-<!-- ========================================================================
+  <!-- ========================================================================
      FOOTER
      ======================================================================== -->
-<footer>
-  OmniSink v1.0.0 &nbsp;·&nbsp; Policy-Driven DNS Sinkhole &amp; Network Security Gateway
-  &nbsp;·&nbsp; Zero-dependency Java 17+
-</footer>
+  <footer>
+    OmniSink v1.0.0 &nbsp;·&nbsp; Policy-Driven DNS Sinkhole &amp; Network Security Gateway
+    &nbsp;·&nbsp; Zero-dependency Java 17+
+  </footer>
 
-<!-- Toast notification -->
-<div id="toast"></div>
+  <!-- Toast notification -->
+  <div id="toast"></div>
 
-<!-- ========================================================================
+  <!-- ========================================================================
      JAVASCRIPT — ALL LOGIC INLINE (ZERO CDN)
      ======================================================================== -->
-<script>
-  'use strict';
+  <script>
+    'use strict';
 
-  // ── State ──────────────────────────────────────────────────────────────────
-  let pollTimer    = null;
-  let lastTotal    = -1;
-  let serverOnline = true;
+    // ── State ──────────────────────────────────────────────────────────────────
+    let pollTimer = null;
+    let lastTotal = -1;
+    let serverOnline = true;
 
-  // ── Bootstrap ──────────────────────────────────────────────────────────────
-  document.addEventListener('DOMContentLoaded', () => {
-    fetchStats();
-    pollTimer = setInterval(fetchStats, 1200);
-  });
-
-  // ── API: Fetch telemetry snapshot ─────────────────────────────────────────
-  async function fetchStats() {
-    try {
-      const res  = await fetch('/api/stats', { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
-      renderStats(data);
-      if (!serverOnline) {
-        serverOnline = true;
-        setStatus(true);
-      }
-    } catch (e) {
-      if (serverOnline) {
-        serverOnline = false;
-        setStatus(false);
-      }
-    }
-  }
-
-  // ── Render: populate all UI sections from JSON ────────────────────────────
-  function renderStats(data) {
-    // Metrics
-    animateNumber('metTotalQueries',   data.totalQueries    || 0);
-    animateNumber('metAllowedQueries', data.allowedQueries  || 0);
-    animateNumber('metBlockedQueries', data.blockedQueries  || 0);
-    setText('metBlockRatio', formatRatio(data.blockRatio));
-
-    // Uptime
-    const sec = data.uptimeSeconds || 0;
-    setText('uptimeDisplay', 'Uptime: ' + formatUptime(sec));
-
-    // Categories
-    const cats = data.categories || {};
-    animateNumber('catAds',      cats.ads      || 0);
-    animateNumber('catPhishing', cats.phishing || 0);
-    animateNumber('catAdult',    cats.adult    || 0);
-    animateNumber('catStudy',    cats.study    || 0);
-    animateNumber('catCustom',   cats.custom   || 0);
-    animateNumber('catUpstream', cats.upstream || 0);
-
-    // Policy toggles — sync server state without triggering the onchange handler
-    const pol = data.policies || {};
-    syncToggle('togBlockAds',      pol.blockAds      !== false);
-    syncToggle('togBlockPhishing', pol.blockPhishing !== false);
-    syncToggle('togBlockAdult',    pol.blockAdult    !== false);
-    syncToggle('togStudyMode',     pol.studyMode     === true);
-
-    // Table
-    renderTable(data.recentQueries || []);
-  }
-
-  // ── Render: query table ───────────────────────────────────────────────────
-  function renderTable(rows) {
-    const tbody = document.getElementById('queryTableBody');
-    if (!rows || rows.length === 0) {
-      tbody.innerHTML = '<tr class="empty-row"><td colspan="6">⏳ Waiting for DNS queries…</td></tr>';
-      return;
-    }
-
-    const fragment = document.createDocumentFragment();
-    rows.forEach(row => {
-      const tr = document.createElement('tr');
-
-      const badge = makeBadge(row.verdict, row.blocked, row.color);
-
-      tr.innerHTML =
-        '<td style="color:var(--text-dim);font-size:12px;">' + escHtml(String(row.id))       + '</td>' +
-        '<td class="td-time">'  + escHtml(row.time     || '')     + '</td>' +
-        '<td class="td-ip font-mono">'   + escHtml(row.clientIp || '') + '</td>' +
-        '<td class="td-domain">' + escHtml(row.domain   || '')     + '</td>' +
-        '<td></td>' + // badge placeholder filled below
-        '<td class="td-latency">' + escHtml(String(row.latencyMs || 0)) + 'ms</td>';
-
-      tr.cells[4].appendChild(badge);
-      fragment.appendChild(tr);
+    // ── Bootstrap ──────────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      fetchStats();
+      pollTimer = setInterval(fetchStats, 1200);
     });
 
-    tbody.innerHTML = '';
-    tbody.appendChild(fragment);
-  }
-
-  // ── Badge factory ─────────────────────────────────────────────────────────
-  function makeBadge(verdict, blocked, color) {
-    const span = document.createElement('span');
-    span.className = 'badge ' + verdictClass(verdict, blocked);
-    span.textContent = verdict || (blocked ? 'BLOCKED' : 'ALLOWED');
-    return span;
-  }
-
-  function verdictClass(verdict, blocked) {
-    if (!blocked) return 'badge-allowed';
-    if (!verdict) return 'badge-unknown';
-    const v = verdict.toLowerCase();
-    if (v.includes('upstream'))                     return 'badge-upstream';
-    if (v.includes('ad') || v.includes('tracker'))  return 'badge-ad';
-    if (v.includes('phish') || v.includes('threat')) return 'badge-phishing';
-    if (v.includes('adult') || v.includes('18'))     return 'badge-adult';
-    if (v.includes('study'))                          return 'badge-study';
-    if (v.includes('custom') || v.includes('blacklist')) return 'badge-custom';
-    return 'badge-unknown';
-  }
-
-  // ── Toggle: send policy change to server ─────────────────────────────────
-  async function sendToggle(feature, enabled) {
-    try {
-      const res = await fetch('/api/toggle?feature=' + encodeURIComponent(feature) +
-                              '&enabled=' + enabled, { method: 'POST' });
-      const data = await res.json();
-      if (data.status === 'ok') {
-        showToast('✅ ' + feature + ' → ' + (enabled ? 'ON' : 'OFF'));
-      } else {
-        showToast('⚠️ ' + (data.message || 'Unknown error'), true);
+    // ── API: Fetch telemetry snapshot ─────────────────────────────────────────
+    async function fetchStats() {
+      try {
+        const res = await fetch('/api/stats', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        renderStats(data);
+        if (!serverOnline) {
+          serverOnline = true;
+          setStatus(true);
+        }
+      } catch (e) {
+        if (serverOnline) {
+          serverOnline = false;
+          setStatus(false);
+        }
       }
-    } catch (e) {
-      showToast('❌ Network error: ' + e.message, true);
-    }
-  }
-
-  // ── Custom rule: add to blacklist ─────────────────────────────────────────
-  async function addToBlacklist() {
-    submitRule('blacklist');
-  }
-
-  async function addToAllowlist() {
-    submitRule('allowlist');
-  }
-
-  async function submitRule(type) {
-    const input    = document.getElementById('domainInput');
-    const feedback = document.getElementById('ruleFeedback');
-    const domain   = input.value.trim().toLowerCase();
-
-    if (!domain || !domain.includes('.')) {
-      setFeedback(feedback, 'Enter a valid domain (e.g. example.com)', 'error');
-      return;
     }
 
-    try {
-      const res = await fetch('/api/custom-rule?domain=' + encodeURIComponent(domain) +
-                              '&type=' + type, { method: 'POST' });
-      const data = await res.json();
-      if (data.status === 'added') {
-        setFeedback(feedback, '✅ Added "' + domain + '" to ' + type, 'ok');
-        input.value = '';
-        showToast('✅ "' + domain + '" → ' + type);
-      } else {
-        setFeedback(feedback, '⚠️ ' + (data.message || 'Error'), 'error');
+    // ── Render: populate all UI sections from JSON ────────────────────────────
+    function renderStats(data) {
+      // Metrics
+      animateNumber('metTotalQueries', data.totalQueries || 0);
+      animateNumber('metAllowedQueries', data.allowedQueries || 0);
+      animateNumber('metBlockedQueries', data.blockedQueries || 0);
+      setText('metBlockRatio', formatRatio(data.blockRatio));
+
+      // Uptime
+      const sec = data.uptimeSeconds || 0;
+      setText('uptimeDisplay', 'Uptime: ' + formatUptime(sec));
+
+      // Categories
+      const cats = data.categories || {};
+      animateNumber('catAds', cats.ads || 0);
+      animateNumber('catPhishing', cats.phishing || 0);
+      animateNumber('catAdult', cats.adult || 0);
+      animateNumber('catStudy', cats.study || 0);
+      animateNumber('catCustom', cats.custom || 0);
+      animateNumber('catUpstream', cats.upstream || 0);
+
+      // Policy toggles — sync server state without triggering the onchange handler
+      const pol = data.policies || {};
+      syncToggle('togBlockAds', pol.blockAds !== false);
+      syncToggle('togBlockPhishing', pol.blockPhishing !== false);
+      syncToggle('togBlockAdult', pol.blockAdult !== false);
+      syncToggle('togStudyMode', pol.studyMode === true);
+
+      // Table
+      renderTable(data.recentQueries || []);
+    }
+
+    // ── Render: query table ───────────────────────────────────────────────────
+    function renderTable(rows) {
+      const tbody = document.getElementById('queryTableBody');
+      if (!rows || rows.length === 0) {
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="6">⏳ Waiting for DNS queries…</td></tr>';
+        return;
       }
-    } catch (e) {
-      setFeedback(feedback, '❌ Network error', 'error');
+
+      const fragment = document.createDocumentFragment();
+      rows.forEach(row => {
+        const tr = document.createElement('tr');
+
+        const badge = makeBadge(row.verdict, row.blocked, row.color);
+
+        tr.innerHTML =
+          '<td style="color:var(--text-dim);font-size:12px;">' + escHtml(String(row.id)) + '</td>' +
+          '<td class="td-time">' + escHtml(row.time || '') + '</td>' +
+          '<td class="td-ip font-mono">' + escHtml(row.clientIp || '') + '</td>' +
+          '<td class="td-domain">' + escHtml(row.domain || '') + '</td>' +
+          '<td></td>' + // badge placeholder filled below
+          '<td class="td-latency">' + escHtml(String(row.latencyMs || 0)) + 'ms</td>';
+
+        tr.cells[4].appendChild(badge);
+        fragment.appendChild(tr);
+      });
+
+      tbody.innerHTML = '';
+      tbody.appendChild(fragment);
     }
-  }
 
-  // ── UI helpers ────────────────────────────────────────────────────────────
-  function setStatus(online) {
-    const pill  = document.getElementById('statusPill');
-    const label = document.getElementById('statusLabel');
-    if (online) {
-      pill.style.background  = 'rgba(16,185,129,0.1)';
-      pill.style.borderColor = 'rgba(16,185,129,0.3)';
-      pill.style.color       = '#10B981';
-      label.textContent      = 'GATEWAY ACTIVE';
-    } else {
-      pill.style.background  = 'rgba(239,68,68,0.1)';
-      pill.style.borderColor = 'rgba(239,68,68,0.3)';
-      pill.style.color       = '#EF4444';
-      label.textContent      = 'OFFLINE';
+    // ── Badge factory ─────────────────────────────────────────────────────────
+    function makeBadge(verdict, blocked, color) {
+      const span = document.createElement('span');
+      span.className = 'badge ' + verdictClass(verdict, blocked);
+      span.textContent = verdict || (blocked ? 'BLOCKED' : 'ALLOWED');
+      return span;
     }
-  }
 
-  function setText(id, text) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
-  }
-
-  function animateNumber(id, newVal) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const current = parseInt(el.textContent.replace(/,/g, ''), 10) || 0;
-    if (current === newVal) return;
-    el.textContent = newVal.toLocaleString();
-  }
-
-  function syncToggle(id, value) {
-    const el = document.getElementById(id);
-    if (el && el.checked !== value) {
-      el.checked = value;
+    function verdictClass(verdict, blocked) {
+      if (!blocked) return 'badge-allowed';
+      if (!verdict) return 'badge-unknown';
+      const v = verdict.toLowerCase();
+      if (v.includes('upstream')) return 'badge-upstream';
+      if (v.includes('ad') || v.includes('tracker')) return 'badge-ad';
+      if (v.includes('phish') || v.includes('threat')) return 'badge-phishing';
+      if (v.includes('adult') || v.includes('18')) return 'badge-adult';
+      if (v.includes('study')) return 'badge-study';
+      if (v.includes('custom') || v.includes('blacklist')) return 'badge-custom';
+      return 'badge-unknown';
     }
-  }
 
-  function setFeedback(el, msg, cls) {
-    el.textContent  = msg;
-    el.className    = 'rule-feedback ' + cls;
-    setTimeout(() => { el.textContent = ''; el.className = 'rule-feedback'; }, 4000);
-  }
+    // ── Toggle: send policy change to server ─────────────────────────────────
+    async function sendToggle(feature, enabled) {
+      try {
+        const res = await fetch('/api/toggle?feature=' + encodeURIComponent(feature) +
+          '&enabled=' + enabled, { method: 'POST' });
+        const data = await res.json();
+        if (data.status === 'ok') {
+          showToast('✅ ' + feature + ' → ' + (enabled ? 'ON' : 'OFF'));
+        } else {
+          showToast('⚠️ ' + (data.message || 'Unknown error'), true);
+        }
+      } catch (e) {
+        showToast('❌ Network error: ' + e.message, true);
+      }
+    }
 
-  let toastTimer = null;
-  function showToast(msg, isError) {
-    const t = document.getElementById('toast');
-    t.textContent  = msg;
-    t.style.borderColor = isError ? 'var(--crimson)' : 'var(--emerald)';
-    t.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
-  }
+    // ── Custom rule: add to blacklist ─────────────────────────────────────────
+    async function addToBlacklist() {
+      submitRule('blacklist');
+    }
 
-  function formatRatio(r) {
-    if (r === undefined || r === null || isNaN(r)) return '0%';
-    return parseFloat(r).toFixed(1) + '%';
-  }
+    async function addToAllowlist() {
+      submitRule('allowlist');
+    }
 
-  function formatUptime(sec) {
-    if (sec < 60)   return sec + 's';
-    if (sec < 3600) return Math.floor(sec / 60) + 'm ' + (sec % 60) + 's';
-    const h = Math.floor(sec / 3600);
-    const m = Math.floor((sec % 3600) / 60);
-    const s = sec % 60;
-    return h + 'h ' + m + 'm ' + s + 's';
-  }
+    async function submitRule(type) {
+      const input = document.getElementById('domainInput');
+      const feedback = document.getElementById('ruleFeedback');
+      const domain = input.value.trim().toLowerCase();
 
-  function escHtml(str) {
-    if (!str) return '';
-    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
-</script>
+      if (!domain || !domain.includes('.')) {
+        setFeedback(feedback, 'Enter a valid domain (e.g. example.com)', 'error');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/custom-rule?domain=' + encodeURIComponent(domain) +
+          '&type=' + type, { method: 'POST' });
+        const data = await res.json();
+        if (data.status === 'added') {
+          setFeedback(feedback, '✅ Added "' + domain + '" to ' + type, 'ok');
+          input.value = '';
+          showToast('✅ "' + domain + '" → ' + type);
+        } else {
+          setFeedback(feedback, '⚠️ ' + (data.message || 'Error'), 'error');
+        }
+      } catch (e) {
+        setFeedback(feedback, '❌ Network error', 'error');
+      }
+    }
+
+    // ── UI helpers ────────────────────────────────────────────────────────────
+    function setStatus(online) {
+      const pill = document.getElementById('statusPill');
+      const label = document.getElementById('statusLabel');
+      if (online) {
+        pill.style.background = 'rgba(16,185,129,0.1)';
+        pill.style.borderColor = 'rgba(16,185,129,0.3)';
+        pill.style.color = '#10B981';
+        label.textContent = 'GATEWAY ACTIVE';
+      } else {
+        pill.style.background = 'rgba(239,68,68,0.1)';
+        pill.style.borderColor = 'rgba(239,68,68,0.3)';
+        pill.style.color = '#EF4444';
+        label.textContent = 'OFFLINE';
+      }
+    }
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function animateNumber(id, newVal) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const current = parseInt(el.textContent.replace(/,/g, ''), 10) || 0;
+      if (current === newVal) return;
+      el.textContent = newVal.toLocaleString();
+    }
+
+    function syncToggle(id, value) {
+      const el = document.getElementById(id);
+      if (el && el.checked !== value) {
+        el.checked = value;
+      }
+    }
+
+    function setFeedback(el, msg, cls) {
+      el.textContent = msg;
+      el.className = 'rule-feedback ' + cls;
+      setTimeout(() => { el.textContent = ''; el.className = 'rule-feedback'; }, 4000);
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isError) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.borderColor = isError ? 'var(--crimson)' : 'var(--emerald)';
+      t.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    function formatRatio(r) {
+      if (r === undefined || r === null || isNaN(r)) return '0%';
+      return parseFloat(r).toFixed(1) + '%';
+    }
+
+    function formatUptime(sec) {
+      if (sec < 60) return sec + 's';
+      if (sec < 3600) return Math.floor(sec / 60) + 'm ' + (sec % 60) + 's';
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return h + 'h ' + m + 'm ' + s + 's';
+    }
+
+    function escHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+  </script>
 
 </body>
+
 </html>
