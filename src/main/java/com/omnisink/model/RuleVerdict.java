@@ -9,10 +9,11 @@ public enum RuleVerdict {
     ALLOWED("Allowed", "#10B981"),
     BLOCKED_AD("Ad / Tracker", "#F59E0B"),
     BLOCKED_PHISHING("Phishing / Threat", "#EF4444"),
-    BLOCKED_ADULT("Adult (18+)", "#EC4899"),
+    BLOCKED_ADULT("NSFW Blocked", "#EC4899"),
     BLOCKED_STUDY("Study Mode", "#8B5CF6"),
     BLOCKED_CUSTOM("Custom Blacklist", "#6366F1"),
-    BLOCKED_UPSTREAM("Upstream Threat Block", "#DC2626");
+    BLOCKED_UPSTREAM("Upstream Threat Block", "#DC2626"),
+    INVALID_DOMAIN("Invalid Domain", "#64748B");
 
     // ------------------------------------------------------------------ fields
     private final String label;
@@ -40,6 +41,6 @@ public enum RuleVerdict {
      * this to decide whether to sinkhole or relay the query.
      */
     public boolean isBlocked() {
-        return this != ALLOWED;
+        return this != ALLOWED && this != INVALID_DOMAIN;
     }
 }

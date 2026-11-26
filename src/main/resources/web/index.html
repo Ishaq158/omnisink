@@ -897,7 +897,7 @@
 
         <div class="category-chip" style="--chip-color: #EC4899">
           <div class="chip-dot"></div>
-          <span class="chip-label">Adult (18+)</span>
+          <span class="chip-label">NSFW</span>
           <span class="chip-count" id="catAdult">0</span>
         </div>
 
@@ -964,7 +964,7 @@
 
             <div class="policy-row">
               <div class="policy-info">
-                <div class="policy-name">Adult (18+) Filter</div>
+                <div class="policy-name">NSFW Filter</div>
                 <div class="policy-desc">Block adult content and explicit media sites</div>
               </div>
               <div class="toggle-wrap">
@@ -1173,13 +1173,14 @@
     }
 
     function verdictClass(verdict, blocked) {
-      if (!blocked) return 'badge-allowed';
       if (!verdict) return 'badge-unknown';
       const v = verdict.toLowerCase();
+      if (v.includes('invalid')) return 'badge-unknown';
+      if (!blocked) return 'badge-allowed';
       if (v.includes('upstream')) return 'badge-upstream';
       if (v.includes('ad') || v.includes('tracker')) return 'badge-ad';
       if (v.includes('phish') || v.includes('threat')) return 'badge-phishing';
-      if (v.includes('adult') || v.includes('18')) return 'badge-adult';
+      if (v.includes('adult') || v.includes('18') || v.includes('nsfw')) return 'badge-adult';
       if (v.includes('study')) return 'badge-study';
       if (v.includes('custom') || v.includes('blacklist')) return 'badge-custom';
       return 'badge-unknown';

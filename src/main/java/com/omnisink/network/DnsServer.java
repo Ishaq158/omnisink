@@ -216,6 +216,20 @@ public final class DnsServer {
             return;
         }
 
+        // Single-label domain check: names that contain no dot (e.g. "facebook")
+        if (!domain.contains(".")) {
+            byte[] response = DnsResponseBuilder.buildNxdomainResponse(query);
+            sendResponse(response, clientAddress);
+            long latencyMs = System.currentTimeMillis() - startMs;
+            System.out.println(ANSI_YELLOW
+                + "[INVALID DOMAIN] " + domain
+                + " from " + clientIp
+                + " (" + latencyMs + "ms)"
+                + ANSI_RESET);
+            statsServer.recordQuery(clientIp, domain, RuleVerdict.INVALID_DOMAIN, latencyMs);
+            return;
+        }
+
         // ---- 2. Evaluate policy ---------------------------------------------
         RuleVerdict verdict = policyEngine.evaluate(domain);
 
